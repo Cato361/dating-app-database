@@ -60,3 +60,12 @@ CREATE TABLE matches (
     FOREIGN KEY (user2_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
 
+CREATE TABLE messages (
+    message_id INT AUTO_INCREMENT PRIMARY KEY,
+    match_id INT NOT NULL,
+    sender_id INT NOT NULL,
+    message_text TEXT NOT NULL,
+    sent_at DATETIME NOT NULL,
+    FOREIGN KEY (match_id) REFERENCES matches(match_id) ON DELETE CASCADE,
+    FOREIGN KEY (sender_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
