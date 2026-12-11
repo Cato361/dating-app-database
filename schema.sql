@@ -1,7 +1,9 @@
+DROP DATABASE IF EXISTS dating_app;
 CREATE DATABASE dating_app;
 USE dating_app;
 
 -- 1. step: Tables without foreign keys
+
 CREATE TABLE users (
     user_id INT AUTO_INCREMENT PRIMARY KEY,
     email VARCHAR(255) NOT NULL UNIQUE,
@@ -15,3 +17,46 @@ CREATE TABLE locations (
     country VARCHAR(100) NOT NULL,
 	UNIQUE (city_name, country)
 );
+-- 2. step: Tables which connected to main tables
+
+CREATE TABLE profiles (
+    profile_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL UNIQUE,
+    first_name VARCHAR(100) NOT NULL,
+    date_of_birth DATE NOT NULL,
+    gender VARCHAR(50),
+    bio TEXT,
+    location_id INT,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (location_id) REFERENCES locations(location_id) ON DELETE SET NULL
+);
+
+CREATE TABLE photos (
+    photo_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT NOT NULL,
+    photo_url VARCHAR(255) NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+CREATE TABLE likes (
+    like_id INT AUTO_INCREMENT PRIMARY KEY,
+    sender_id INT NOT NULL,
+    receiver_id INT NOT NULL,
+    like_date DATE NOT NULL,
+    UNIQUE (sender_id, receiver_id),
+    CHECK (sender_id <> receiver_id),
+    FOREIGN KEY (sender_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (receiver_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
+CREATE TABLE matches (
+    match_id INT AUTO_INCREMENT PRIMARY KEY,
+    user1_id INT NOT NULL,
+    user2_id INT NOT NULL,
+    match_date DATE NOT NULL,
+    UNIQUE (user1_id, user2_id),
+    CHECK (user1_id < user2_id),
+    FOREIGN KEY (user1_id) REFERENCES users(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (user2_id) REFERENCES users(user_id) ON DELETE CASCADE
+);
+
