@@ -42,3 +42,31 @@ INSERT INTO photos (user_id, photo_url) VALUES
 (4, 'https://example.com/photos/hannah1.jpg'),
 (5, 'https://example.com/photos/anna1.jpg'),
 (6, 'https://example.com/photos/mateo1.jpg');
+
+-- 5. Adding likes
+INSERT INTO likes (sender_id, receiver_id, like_date) VALUES
+(1, 2, '2026-02-16'),
+(2, 1, '2026-02-16'), 
+(3, 4, '2026-02-18'),
+(4, 3, '2026-02-18'), 
+(1, 5, '2026-02-20'),
+(5, 1, '2026-02-21'), 
+(6, 4, '2026-02-26'); 
+
+
+-- 6. adding matches
+
+INSERT INTO matches (user1_id, user2_id, match_date) VALUES
+(1, 2, '2026-02-16'), -- Emre & Selin
+(3, 4, '2026-02-18'), -- Lukas & Hannah
+(1, 5, '2026-02-21'); -- Emre & Anna
+
+
+-- 7. Adding messages
+
+INSERT INTO messages (match_id, sender_id, message_text, sent_at) VALUES
+(1, 1, 'Hey Selin Hows izmirs wather?', '2026-02-16 18:10:00'),
+(1, 2, 'Hey emre really good how are u?', '2026-02-16 18:15:00'),
+(2, 3, 'Hey Hannah do u know place to hangout in kreuzberg?', '2026-02-18 12:05:00'),
+(2, 4, 'Hi Lukas yes i know very good places i can suggest.', '2026-02-18 12:20:00'),
+(3, 5, 'Hallo Emre how ur vienna holiday ', '2026-02-21 16:45:00');
