@@ -69,3 +69,6 @@ CREATE TABLE messages (
     FOREIGN KEY (match_id) REFERENCES matches(match_id) ON DELETE CASCADE,
     FOREIGN KEY (sender_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
+
+
+SHOw TABLES;

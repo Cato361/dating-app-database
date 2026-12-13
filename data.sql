@@ -70,3 +70,6 @@ INSERT INTO messages (match_id, sender_id, message_text, sent_at) VALUES
 (2, 3, 'Hey Hannah do u know place to hangout in kreuzberg?', '2026-02-18 12:05:00'),
 (2, 4, 'Hi Lukas yes i know very good places i can suggest.', '2026-02-18 12:20:00'),
 (3, 5, 'Hallo Emre how ur vienna holiday ', '2026-02-21 16:45:00');
+
+
+SELECT * FROM users;
