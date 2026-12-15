@@ -33,3 +33,33 @@ SELECT p.first_name, u.email, l.city_name, l.country
 FROM profiles p
 JOIN users u ON p.user_id = u.user_id
 JOIN locations l ON p.location_id = l.location_id;
+
+
+SELECT l.city_name, COUNT(p.profile_id) AS total_users
+FROM locations l
+JOIN profiles p ON l.location_id = p.location_id
+GROUP BY l.city_name
+HAVING total_users >= 1
+ORDER BY total_users DESC;
+
+SELECT u.user_id, u.email, p.first_name
+FROM users u
+JOIN profiles p ON u.user_id = p.user_id
+LEFT JOIN photos ph ON u.user_id = ph.user_id
+WHERE ph.photo_id IS NULL;
+
+SELECT 
+    m.match_id,
+    p.first_name AS sender_name,
+    msg.message_text,
+    msg.sent_at
+FROM messages msg
+JOIN matches m ON msg.match_id = m.match_id
+JOIN profiles p ON msg.sender_id = p.user_id
+ORDER BY msg.sent_at ASC;
+
+SELECT u.user_id, u.email
+FROM users u
+WHERE EXISTS (
+    SELECT 1 FROM likes l WHERE l.sender_id = u.user_id
+);
