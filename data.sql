@@ -9,7 +9,8 @@ INSERT INTO users (email, password_hash, registration_date) VALUES
 ('lukas.weber@gmail.com', 'hash_103', '2026-02-02'),     -- 3 
 ('hannah.schmidt@yahoo.de', 'hash_104', '2026-02-10'),   -- 4
 ('anna.gruber@gmail.com', 'hash_105', '2026-02-15'),     -- 5
-('mateo.silva@hotmail.com', 'hash_106', '2026-02-25');   -- 6
+('mateo.silva@hotmail.com', 'hash_106', '2026-02-25'),   -- 6
+('kerem.ozkan@gmail.com', 'hash_107', '2026-03-01');      -- 7:
 
 
 -- 2. Adding locations
@@ -19,7 +20,8 @@ INSERT INTO locations (city_name, country) VALUES
 ('Izmir', 'Turkey'),        -- 2
 ('Berlin', 'Germany'),      -- 3
 ('Vienna', 'Austria'),      -- 4
-('Amsterdam', 'Netherlands'); -- 5
+('Amsterdam', 'Netherlands'), -- 5
+('Paris', 'France');          -- 6
 
 
 -- 3. Adding profiles 
@@ -30,8 +32,8 @@ INSERT INTO profiles (user_id, first_name, date_of_birth, gender, bio, location_
 (3, 'Lukas', '2002-07-25', 'Male', 'Interested in running and exploring berlin.', 3),
 (4, 'Hannah', '2003-12-03', 'Female', 'Reading books and drinking filter coffee.', 3),
 (5, 'Anna', '2004-02-14', 'Female', 'Classical music museums and traveling.', 4),
-(6, 'Mateo', '2001-11-29', 'Male', 'Riding bike going to cinema.', 5);
-
+(6, 'Mateo', '2001-11-29', 'Male', 'Riding bike going to cinema.', 5),
+(7, 'Kerem', '2003-08-10', 'Male', NULL, 1); 
 
 -- 4. Adding Photos
 INSERT INTO photos (user_id, photo_url) VALUES
@@ -51,7 +53,8 @@ INSERT INTO likes (sender_id, receiver_id, like_date) VALUES
 (4, 3, '2026-02-18'), 
 (1, 5, '2026-02-20'),
 (5, 1, '2026-02-21'), 
-(6, 4, '2026-02-26'); 
+(6, 4, '2026-02-26'),
+(7, 2, '2026-03-02');
 
 
 -- 6. adding matches
@@ -73,3 +76,4 @@ INSERT INTO messages (match_id, sender_id, message_text, sent_at) VALUES
 
 
 SELECT * FROM users;
+SELECT * FROM matches;

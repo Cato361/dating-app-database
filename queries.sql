@@ -38,8 +38,8 @@ JOIN locations l ON p.location_id = l.location_id;
 SELECT l.city_name, COUNT(p.profile_id) AS total_users
 FROM locations l
 JOIN profiles p ON l.location_id = p.location_id
-GROUP BY l.city_name
-HAVING total_users >= 1
+GROUP BY l.location_id, l.city_name, l.country
+HAVING total_users >= 2
 ORDER BY total_users DESC;
 
 SELECT u.user_id, u.email, p.first_name
@@ -60,6 +60,35 @@ ORDER BY msg.sent_at ASC;
 
 SELECT u.user_id, u.email
 FROM users u
-WHERE EXISTS (
-    SELECT 1 FROM likes l WHERE l.sender_id = u.user_id
+JOIN profiles p ON u.user_id = p.user_id
+WHERE NOT EXISTS (
+    SELECT 1 FROM likes l WHERE l.receiver_id = u.user_id
 );
+
+
+SELECT 
+    p1.first_name AS user_1,
+    p2.first_name AS user_2,
+    l1.like_date AS user1_liked_at,
+    l2.like_date AS user2_liked_at
+FROM likes l1
+JOIN likes l2 ON l1.sender_id = l2.receiver_id AND l1.receiver_id = l2.sender_id
+JOIN profiles p1 ON l1.sender_id = p1.user_id
+JOIN profiles p2 ON l1.receiver_id = p2.user_id
+WHERE l1.sender_id < l1.receiver_id;
+
+
+INSERT INTO users (email, password_hash, registration_date)
+VALUES ('test.user@gmail.com', 'hash_999', '2026-03-10');
+
+
+SELECT * FROM users WHERE email = 'test.user@gmail.com';
+
+
+UPDATE profiles
+SET bio = 'updated bio!!'
+WHERE user_id = 7;
+
+
+DELETE FROM users
+WHERE email = 'test.user@gmail.com';
