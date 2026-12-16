@@ -35,6 +35,7 @@ JOIN users u ON p.user_id = u.user_id
 JOIN locations l ON p.location_id = l.location_id;
 
 
+-- 5. group by having
 SELECT l.city_name, COUNT(p.profile_id) AS total_users
 FROM locations l
 JOIN profiles p ON l.location_id = p.location_id
@@ -42,12 +43,16 @@ GROUP BY l.location_id, l.city_name, l.country
 HAVING total_users >= 2
 ORDER BY total_users DESC;
 
+
+-- 6. Left join
 SELECT u.user_id, u.email, p.first_name
 FROM users u
 JOIN profiles p ON u.user_id = p.user_id
 LEFT JOIN photos ph ON u.user_id = ph.user_id
 WHERE ph.photo_id IS NULL;
 
+
+-- 7.Chat queries
 SELECT 
     m.match_id,
     p.first_name AS sender_name,
@@ -58,6 +63,8 @@ JOIN matches m ON msg.match_id = m.match_id
 JOIN profiles p ON msg.sender_id = p.user_id
 ORDER BY msg.sent_at ASC;
 
+
+-- 8. Not exist 
 SELECT u.user_id, u.email
 FROM users u
 JOIN profiles p ON u.user_id = p.user_id
@@ -65,7 +72,7 @@ WHERE NOT EXISTS (
     SELECT 1 FROM likes l WHERE l.receiver_id = u.user_id
 );
 
-
+-- 9. Self join(finding matches)
 SELECT 
     p1.first_name AS user_1,
     p2.first_name AS user_2,
@@ -78,6 +85,8 @@ JOIN profiles p2 ON l1.receiver_id = p2.user_id
 WHERE l1.sender_id < l1.receiver_id;
 
 
+
+-- 10. Crud
 INSERT INTO users (email, password_hash, registration_date)
 VALUES ('test.user@gmail.com', 'hash_999', '2026-03-10');
 
@@ -92,3 +101,6 @@ WHERE user_id = 7;
 
 DELETE FROM users
 WHERE email = 'test.user@gmail.com';
+
+
+-- 11.

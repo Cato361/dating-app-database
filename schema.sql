@@ -70,5 +70,25 @@ CREATE TABLE messages (
     FOREIGN KEY (sender_id) REFERENCES users(user_id) ON DELETE CASCADE
 );
 
+-- Makes faster search by city (but also does auto)
+CREATE INDEX idx_profiles_location ON profiles(location_id);
+
+
+-- 18+ Age check
+DELIMITER //
+
+CREATE TRIGGER trg_check_age
+BEFORE INSERT ON profiles
+FOR EACH ROW
+BEGIN
+    IF NEW.date_of_birth > DATE_SUB(CURDATE(), INTERVAL 18 YEAR) THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Users age must be bigger than 18.';
+    END IF;
+END //
+
+DELIMITER ;
+
+
 
 SHOw TABLES;
