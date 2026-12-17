@@ -74,6 +74,10 @@ CREATE TABLE messages (
 CREATE INDEX idx_profiles_location ON profiles(location_id);
 
 
+-- Makes faster in chat text taking messages by message time
+CREATE INDEX idx_messages_match_sent_at ON messages(match_id, sent_at);
+
+
 -- 18+ Age check
 DELIMITER //
 

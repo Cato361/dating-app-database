@@ -103,4 +103,11 @@ DELETE FROM users
 WHERE email = 'test.user@gmail.com';
 
 
--- 11.
+-- 11. Constraint Tests
+
+
+INSERT INTO likes (sender_id, receiver_id, like_date) VALUES (1, 1, '2026-03-10');
+
+
+INSERT INTO matches (user1_id, user2_id, match_date) VALUES (5, 2,'2026-03-10');
+
