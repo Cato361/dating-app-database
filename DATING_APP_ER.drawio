@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Page-1" id="iYGL8OGSwpGO8gttAAbx">
-    <mxGraphModel dx="1778" dy="1940" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="1902" dy="1750" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -16,7 +16,7 @@
         <mxCell id="9P3Z17_wF7orxuSGa7gy-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;" value="&lt;b&gt;LIKES&lt;/b&gt;&lt;div&gt;&lt;b&gt;________________&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;PK &lt;/b&gt;like_id : INT&lt;/div&gt;&lt;div&gt;&lt;b&gt;FK &lt;/b&gt;sender_id : INT&lt;/div&gt;&lt;div&gt;&lt;b&gt;FK&lt;/b&gt; receiver_id : INT&lt;/div&gt;&lt;div&gt;like_date : DATE&lt;/div&gt;&lt;div&gt;UNIQUE(sender_id, receiver_id)&lt;/div&gt;&lt;div&gt;CHECK(sender_id &amp;lt;&amp;gt; receiver_id)&lt;/div&gt;" vertex="1">
           <mxGeometry height="160" width="260" x="295" y="420" as="geometry" />
         </mxCell>
-        <mxCell id="9P3Z17_wF7orxuSGa7gy-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;" value="&lt;b&gt;LOCATIONS&lt;/b&gt;&lt;div&gt;&lt;b&gt;______________________&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;PK &lt;/b&gt;location_id : INT&lt;/div&gt;&lt;div&gt;city_name : VARCHAR&lt;/div&gt;&lt;div&gt;country : VARCHAR&lt;/div&gt;" vertex="1">
+        <mxCell id="9P3Z17_wF7orxuSGa7gy-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;" value="&lt;b&gt;LOCATIONS&lt;/b&gt;&lt;div&gt;&lt;b&gt;______________________&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;PK &lt;/b&gt;location_id : INT&lt;/div&gt;&lt;div&gt;city_name : VARCHAR&lt;/div&gt;&lt;div&gt;country : VARCHAR&lt;/div&gt;&lt;div&gt;UNIQUE(city_name, country)&lt;/div&gt;" vertex="1">
           <mxGeometry height="140" width="220" x="650" y="10" as="geometry" />
         </mxCell>
         <mxCell id="9P3Z17_wF7orxuSGa7gy-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;" value="&lt;b&gt;MATCHES&lt;/b&gt;&lt;div&gt;&lt;b&gt;______________&lt;/b&gt;&lt;/div&gt;&lt;div&gt;&lt;b&gt;PK&lt;/b&gt;&amp;nbsp;match_id : INT&lt;/div&gt;&lt;div&gt;&lt;b&gt;FK &lt;/b&gt;user1_id : INT&lt;/div&gt;&lt;div&gt;&lt;b&gt;FK &lt;/b&gt;user2_id : INT&lt;/div&gt;&lt;div&gt;match_date : DATE&lt;/div&gt;&lt;div&gt;CHECK(user1_id &amp;lt; user2_id)&lt;/div&gt;&lt;div&gt;UNIQUE(user1_id, user2_id)&lt;/div&gt;" vertex="1">
